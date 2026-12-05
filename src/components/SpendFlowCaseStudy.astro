@@ -1,0 +1,349 @@
+---
+// Body of the SpendFlow AI case study. The page (work/spendflow-ai) owns the hero,
+// project facts and CTAs; this component renders everything between them.
+// Styling reuses the Grovia case-study tokens, spacing and type scale; screens sit in the
+// same transparent iPhone frame Grovia uses (see SpendFlowPhone.astro).
+import SpendFlowPhone from './SpendFlowPhone.astro';
+
+// Cobalt scale from the Figma design system (variables cobalt-50 … cobalt-950).
+const cobalt = [
+  ['50', '#F0F6FF'], ['100', '#DAE8FF'], ['200', '#A9C9FF'], ['300', '#6699FF'], ['400', '#0752FF'],
+  ['500', '#0046E5'], ['600', '#0041D6'], ['700', '#0033B0'], ['800', '#002789'], ['900', '#001B60'], ['950', '#000E39'],
+];
+const stages = [
+  {
+    label: 'Identify', title: 'Capture the product, not the paperwork.',
+    copy: 'The employee points the camera at a product and its price tag. SpendFlow AI identifies the item and starts evaluating the purchase.',
+    shots: [
+      ['scan-entry', 'Scan entry', 'Choose a product, barcode, price tag, or supplier quote.'],
+      ['scan-camera', 'Scan camera', 'Align the product and its price tag in the frame.'],
+      ['product-detection', 'Product detection', 'Confirm the model, price, budget, and policy checks.'],
+    ],
+  },
+  {
+    label: 'Decide', title: 'See the budget impact and a better supplier.',
+    copy: 'The result is a decision, not just data: price, projected budget usage, policy status, and an approved alternative to compare side by side.',
+    shots: [
+      ['scan-result', 'Scan result', 'Review price, budget impact, and company policy before buying.'],
+      ['alternative-recommendation', 'Alternative recommendation', 'Compare a non-preferred option with an approved vendor.'],
+    ],
+  },
+  {
+    label: 'Commit', title: 'A person still approves the purchase.',
+    copy: 'The alternative becomes a request with its savings and approval path. Submitting it asks for authorization; it does not buy anything.',
+    shots: [
+      ['create-request-from-scan', 'Create request from scan', 'Review the alternative, savings, and approval requirements.'],
+      ['scan-request-submitted', 'Scan request submitted', 'The request waits for a manager. Buy only after authorization.'],
+    ],
+  },
+];
+const request = [
+  ['ai-assistant', 'AI Assistant', 'Start from a task or ask in natural language.'],
+  ['create-spend-request', 'Create spend request', 'Describe the item, cost, and business purpose.'],
+  ['ai-request-draft', 'AI request draft', 'Review and edit the extracted details.'],
+  ['budget-policy-check', 'Budget & policy check', 'See budget impact and policy verification.'],
+  ['request-submitted', 'Request submitted', 'Track the approval and what happens next.'],
+];
+const support = [
+  ['employee-home', 'Employee home', 'Project budget, quick actions, and requests awaiting action.'],
+  ['request-detail', 'Request detail', 'Budget impact and an approval timeline for each request.'],
+  ['alerts', 'Alerts', 'Required actions and updates in one place.'],
+];
+const challenges = [
+  ['Unpredictable budgets', 'Unexpected costs and inaccurate estimates can disrupt project planning.'],
+  ['Misplaced priorities', 'Teams need to distinguish essential purchases from optional expenses.'],
+  ['Limited purchase context', 'Employees may not know whether a price is reasonable or a supplier is preferred.'],
+  ['Repetitive administration', 'Request forms can require information that has already been provided elsewhere.'],
+];
+const designPoints = [
+  ['Liquid Glass materials', 'Translucent, softly blurred layers keep cards, navigation, and sheets light while the content stays in front.'],
+  ['Strong and light backgrounds', 'Deep Cobalt surfaces frame focused moments such as sign-in and the camera. Light backgrounds carry everyday work.'],
+  ['Primitives to semantic tokens', 'Shared color primitives feed semantic tokens for surface, text, action, status, and border.'],
+  ['Components and variants', 'Buttons, inputs, navigation, badges, and financial cards are reusable components with defined variants.'],
+];
+---
+<div class="sf-study">
+  <section class="sf-section sf-narrow" aria-labelledby="sf-overview" data-hk-reveal>
+    <h2 id="sf-overview">Smarter spending starts before the purchase.</h2>
+    <p class="sf-lead">SpendFlow AI is a corporate spend management concept designed to help employees make informed purchasing decisions while giving companies better control over budgets, procurement, and approvals.</p>
+  </section>
+
+  <section class="sf-section" aria-labelledby="sf-challenge" data-hk-reveal>
+    <div class="sf-narrow sf-stack">
+      <h2 id="sf-challenge">Spending is easy. Spending wisely is harder.</h2>
+      <p class="sf-text">Employees are often expected to understand budgets, purchasing policies, supplier options, and approval rules while trying to complete an entirely different task. The design starts with four product hypotheses about where that friction occurs.</p>
+    </div>
+    <div class="sf-challenges">
+      {challenges.map(([title, copy], i) => (
+        <div class="sf-card">
+          <span class="sf-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sf-section sf-narrow" aria-labelledby="sf-solution" data-hk-reveal>
+    <h2 id="sf-solution">What if financial guidance arrived before the purchase?</h2>
+    <p class="sf-text">Instead of focusing only on expense tracking, SpendFlow AI explores how financial context and intelligent assistance could support purchasing decisions before company money is committed. Budget awareness, policy checks, product evaluation, supplier recommendations, and purchase requests form one connected experience.</p>
+    <blockquote class="sf-principle"><p>AI recommends. Company policy sets the rules. People make the decisions.</p></blockquote>
+    <p class="sf-text">The concept also explores AI-assisted budget planning, including more realistic cost estimates, contingency allowances, and prioritization. These planning features are part of the future product scope, rather than the current mobile prototype.</p>
+  </section>
+
+  <section class="sf-section" aria-labelledby="sf-scan" data-hk-reveal>
+    <div class="sf-narrow sf-stack">
+      <span class="sf-eyebrow">Product scan experience</span>
+      <h2 id="sf-scan">Intelligence at the point of purchase</h2>
+      <p class="sf-text">An employee considering a display screen for an upcoming company event can scan the product instead of searching through policy documents or contacting several colleagues. The designed workflow identifies the item, checks its price and budget impact, compares it with an approved supplier, and sends the choice for human approval.</p>
+    </div>
+    <div class="sf-comparison" role="group" aria-label="Illustrative purchase comparison">
+      <div class="sf-card">
+        <span class="sf-label">Original product</span>
+        <strong>€540</strong>
+        <span>Non-preferred supplier</span>
+        <span>77.3% projected budget usage</span>
+      </div>
+      <div class="sf-card">
+        <span class="sf-label">Recommended alternative</span>
+        <strong>€430</strong>
+        <span>Approved supplier</span>
+        <span>76.3% projected budget usage</span>
+      </div>
+      <div class="sf-card sf-saving">
+        <span class="sf-label">Potential savings</span>
+        <strong>€110</strong>
+        <span>20.4% less than the original price</span>
+        <span class="sf-note">Illustrative scenario, not measured impact</span>
+      </div>
+    </div>
+    <div class="sf-stages">
+      {stages.map((stage, i) => (
+        <div class="sf-stage">
+          <div class="sf-stage-copy">
+            <span class="sf-meta">{String(i + 1).padStart(2, '0')} / 03<i aria-hidden="true"></i>{stage.label}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.copy}</p>
+          </div>
+          <div class="sf-phones sf-phones--3" role="group" tabindex="0" aria-label={`${stage.label} screens`}>
+            {stage.shots.map(([file, label, caption]) => (
+              <figure class="sf-shot">
+                <SpendFlowPhone screen={file} alt={`${label} screen of the SpendFlow AI mobile app`} />
+                <figcaption><strong>{label}</strong><span>{caption}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="sf-text sf-narrow">The employee can select the alternative or justify the original purchase. The recommendation is not an approval: the request still follows the company's review process.</p>
+  </section>
+
+  <section class="sf-section" aria-labelledby="sf-request" data-hk-reveal>
+    <div class="sf-narrow sf-stack">
+      <span class="sf-eyebrow">AI-assisted request creation</span>
+      <h2 id="sf-request">Less administration. More meaningful decisions.</h2>
+      <p class="sf-text">AI assistance is integrated into the workflow, rather than treated as a separate chatbot. Employees describe a purchase in natural language, review a prepared request, check its financial implications, and submit it for approval.</p>
+      <p class="sf-text">The design aims to reduce repetitive form completion while keeping the information editable, recommendations explainable, and approval decisions in the hands of authorized people.</p>
+    </div>
+    <div class="sf-phones sf-phones--5" role="group" tabindex="0" aria-label="AI-assisted request creation screens">
+      {request.map(([file, label, caption], i) => (
+        <figure class="sf-shot">
+          <SpendFlowPhone screen={file} alt={`${label} screen of the SpendFlow AI mobile app`} />
+          <figcaption><strong>{String(i + 1).padStart(2, '0')} · {label}</strong><span>{caption}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="sf-section" aria-labelledby="sf-ia" data-hk-reveal>
+    <div class="sf-narrow sf-stack">
+      <h2 id="sf-ia">Complexity behind the scenes. Clarity on the screen.</h2>
+      <p class="sf-text">The employee experience is organized around Home, Requests, Scan, Assistant, and Alerts. A prominent central Scan action provides direct access to the distinctive in-store purchase evaluation workflow.</p>
+    </div>
+    <figure class="sf-visual sf-board"><img src="/spendflow/spendflow-information-architecture.png" width="1440" height="840" loading="lazy" decoding="async" alt="Information architecture showing login and the five employee mobile destinations: Home, Requests, Scan, Assistant, and Alerts" /></figure>
+    <p class="sf-text sf-narrow">Beyond the two main flows, a few supporting screens keep budgets, approvals, and required actions visible.</p>
+    <div class="sf-phones sf-phones--3 sf-phones--support" role="group" tabindex="0" aria-label="Supporting screens">
+      {support.map(([file, label, caption]) => (
+        <figure class="sf-shot">
+          <SpendFlowPhone screen={file} alt={`${label} screen of the SpendFlow AI mobile app`} />
+          <figcaption><strong>{label}</strong><span>{caption}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="sf-section" aria-labelledby="sf-ds" data-hk-reveal>
+    <div class="sf-narrow sf-stack">
+      <span class="sf-eyebrow">Design system</span>
+      <h2 id="sf-ds">Designed as a system, not a collection of screens.</h2>
+      <p class="sf-text">A Cobalt-led identity, Liquid Glass materials, restrained elevation, and clear typography establish a distinct financial product identity. Shared primitives, semantic tokens, and reusable components make the interface easier to evolve consistently.</p>
+    </div>
+    <div class="sf-points">
+      {designPoints.map(([title, copy]) => (
+        <div class="sf-card">
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="sf-cobalt-wrap">
+      <div class="sf-cobalt-head">
+        <h3>Cobalt scale</h3>
+        <p>Core brand color: <strong>Cobalt/500 · #0046E5</strong></p>
+      </div>
+      <ol class="sf-cobalt" aria-label="Cobalt color scale, 50 to 950">
+        {cobalt.map(([step, hex]) => (
+          <li class:list={['sf-swatch', { 'is-core': step === '500', 'is-dark': Number(step) >= 400 }]} style={`--sw:${hex}`}>
+            <span class="sf-swatch-step">{step}</span>
+            <span class="sf-swatch-hex">{hex}</span>
+            {step === '500' && <span class="sf-swatch-core">Core brand</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure class="sf-visual sf-board"><img src="/spendflow/spendflow-design-foundations.webp" width="1440" height="1040" loading="lazy" decoding="async" alt="SpendFlow design foundations: brand, color primitives, semantic tokens, typography, spacing, and corner radius" /></figure>
+    <figure class="sf-visual sf-board"><img src="/spendflow/spendflow-component-library.webp" width="1440" height="1190" loading="lazy" decoding="async" alt="SpendFlow component library: buttons, inputs, bottom navigation, quick actions, status badges, and financial cards" /></figure>
+
+    <div class="sf-scanbtn">
+      <div class="sf-scanbtn-copy">
+        <h3>Central Scan Button</h3>
+        <p>The Scan action sits at the center of the bottom navigation and gives direct access to the product scan workflow. It is a single component with Default and Selected states.</p>
+      </div>
+      <div class="sf-scanbtn-states">
+        <figure><img src="/spendflow/scan-button-default.webp" width="288" height="288" loading="lazy" decoding="async" alt="Scan Button, Default state: a bright cobalt circle with a scan icon" /><figcaption>Default</figcaption></figure>
+        <figure><img src="/spendflow/scan-button-selected.webp" width="288" height="288" loading="lazy" decoding="async" alt="Scan Button, Selected state: a deeper cobalt circle with a scan icon" /><figcaption>Selected</figcaption></figure>
+      </div>
+    </div>
+
+    <p class="sf-text sf-narrow">Typography, spacing, and corner radii follow the same scales, and elevation is managed through a shared hierarchy of primitives, semantic aliases, and effect styles rather than individually configured shadows.</p>
+    <figure class="sf-visual sf-board"><img src="/spendflow/spendflow-elevation.webp" width="1440" height="563" loading="lazy" decoding="async" alt="Four token-linked elevation styles: Subtle, Card, Raised, and Overlay" /></figure>
+  </section>
+
+  <section class="sf-section sf-narrow" aria-labelledby="sf-progress" data-hk-reveal>
+    <h2 id="sf-progress">The experience continues to evolve.</h2>
+    <p class="sf-text">The current Figma design includes 19 mobile screens, 19 corresponding low-fidelity wireframes, reusable components, and interactive prototype flows. The next phase explores AI-assisted budget planning, manager approvals, finance operations, and executive dashboards.</p>
+    <p class="sf-text">This is an independent product design concept. AI analysis and financial operations are represented by simulated scenarios in the prototype; production integration, user research, and usability validation are not yet completed.</p>
+    <blockquote class="sf-principle"><p>Better decisions before money moves.</p></blockquote>
+  </section>
+</div>
+
+<style>
+  .sf-study { display: flex; flex-direction: column; gap: 128px; padding-bottom: 128px; }
+  .sf-section { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .sf-section > :is(h2, p, figure, blockquote) { margin: 0; }
+  .sf-stack { display: flex; flex-direction: column; gap: 20px; }
+  .sf-stack > :is(h2, p) { margin: 0; }
+  .sf-narrow { max-width: 760px; }
+
+  .sf-section h2 {
+    font-family: var(--hk-font-display); font-weight: 400; font-size: var(--hk-h2);
+    line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .sf-eyebrow { font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hk-accent); }
+  .sf-text { font-size: var(--hk-body); line-height: 1.55; color: var(--hk-ink-2); text-wrap: pretty; }
+  .sf-lead { font-size: 22px; line-height: 1.45; color: var(--hk-ink-2); text-wrap: pretty; }
+
+  .sf-card {
+    background: var(--hk-surface); border: 1px solid var(--hk-hairline); border-radius: var(--hk-r-media);
+    padding: 32px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .sf-card h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+  .sf-card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--hk-ink-2); }
+  .sf-num { font-family: var(--hk-font-display); font-size: 24px; line-height: 1; color: var(--hk-accent); }
+  .sf-challenges, .sf-points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  .sf-principle { margin: 0; background: var(--hk-accent-soft); border-radius: var(--hk-r-media); padding: 48px; }
+  .sf-principle p { margin: 0; font-family: var(--hk-font-display); font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; color: var(--hk-ink); }
+
+  .sf-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .sf-comparison .sf-card { gap: 8px; }
+  .sf-comparison .sf-card span { font-size: 15px; line-height: 1.45; color: var(--hk-ink-2); }
+  .sf-comparison .sf-card strong { font-family: var(--hk-font-display); font-weight: 400; font-size: clamp(40px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; color: var(--hk-ink); }
+  .sf-comparison .sf-card .sf-label, .sf-label { font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hk-accent); }
+  .sf-saving { background: var(--hk-accent-soft); border-color: transparent; }
+  .sf-comparison .sf-note { font-size: 13px; font-weight: 600; color: var(--hk-ink-3-text); }
+
+  /* Scan stages: copy on the left, phones on the right */
+  .sf-stages { display: flex; flex-direction: column; gap: 96px; }
+  .sf-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 48px; align-items: center; }
+  .sf-stage-copy { display: flex; flex-direction: column; gap: 16px; max-width: 360px; }
+  .sf-meta { display: flex; align-items: center; gap: 12px; font-size: var(--hk-meta-sm); font-weight: 600; line-height: 1.4; letter-spacing: .02em; color: var(--hk-ink-3-text); }
+  .sf-meta i { display: inline-block; width: 20px; height: 1px; background: var(--hk-hairline-3); }
+  .sf-stage-copy h3 { margin: 0; font-family: var(--hk-font-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+  .sf-stage-copy p { margin: 0; font-size: var(--hk-body); line-height: 1.55; color: var(--hk-ink-2); text-wrap: pretty; }
+
+  /* Phone rows: equal columns on wide screens, a swipeable row below */
+  .sf-phones { display: grid; gap: 32px 24px; align-items: start; }
+  .sf-phones--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sf-phones--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sf-phones--support { max-width: 960px; }
+  .sf-shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0; }
+  .sf-shot figcaption { display: flex; flex-direction: column; gap: 4px; max-width: 260px; text-align: center; font-size: 15px; line-height: 1.45; color: var(--hk-ink-2); text-wrap: pretty; }
+  .sf-shot figcaption strong { font-size: 15px; font-weight: 700; color: var(--hk-ink); }
+
+  .sf-visual { margin: 0; width: 100%; min-width: 0; }
+  .sf-visual img { display: block; width: 100%; height: auto; border-radius: var(--hk-r-card); border: 1px solid var(--hk-hairline); background: var(--hk-surface-alt); }
+
+  /* Design system */
+  .sf-cobalt-wrap { display: flex; flex-direction: column; gap: 20px; }
+  .sf-cobalt-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+  .sf-cobalt-head h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .sf-cobalt-head p { margin: 0; font-size: 15px; color: var(--hk-ink-2); }
+  .sf-cobalt-head strong { color: var(--hk-ink); }
+  .sf-cobalt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px; }
+  .sf-swatch {
+    background: var(--sw); color: #000E39; border: 1px solid var(--hk-hairline); border-radius: var(--hk-r-media);
+    min-height: 132px; padding: 14px 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; position: relative;
+  }
+  .sf-swatch.is-dark { color: #fff; border-color: transparent; }
+  .sf-swatch-step { font-size: 15px; font-weight: 700; line-height: 1; }
+  .sf-swatch-hex { font-size: 12px; font-weight: 600; line-height: 1.2; opacity: .85; letter-spacing: .02em; }
+  .sf-swatch.is-core { outline: 2px solid var(--hk-ink); outline-offset: 3px; }
+  .sf-swatch-core { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
+
+  .sf-scanbtn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 48px; align-items: center; background: var(--hk-surface); border: 1px solid var(--hk-hairline); border-radius: var(--hk-r-card); padding: 32px 40px; }
+  .sf-scanbtn-copy { display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
+  .sf-scanbtn-copy h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .sf-scanbtn-copy p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--hk-ink-2); }
+  .sf-scanbtn-states { display: flex; gap: 16px; }
+  .sf-scanbtn-states figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .sf-scanbtn-states img { display: block; width: 144px; height: 144px; border-radius: var(--hk-r-media); background: #F1F5FC; }
+  .sf-scanbtn-states figcaption { font-size: 13px; font-weight: 600; color: var(--hk-ink-3-text); letter-spacing: .02em; }
+
+  @media (max-width: 1280px) {
+    .sf-stage { grid-template-columns: 1fr; gap: 32px; }
+    .sf-stage-copy { max-width: 560px; }
+    .sf-cobalt { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1100px) {
+    .sf-challenges, .sf-points { grid-template-columns: repeat(2, 1fr); }
+    /* Phone rows become a swipeable strip so each device keeps a readable size */
+    .sf-phones { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 4px 4px 16px; margin-inline: -4px; }
+    .sf-phones .sf-shot { flex: 0 0 min(250px, 64vw); scroll-snap-align: start; }
+    .sf-phones--support { max-width: none; }
+  }
+  @media (max-width: 900px) {
+    .sf-comparison { grid-template-columns: 1fr; }
+    .sf-scanbtn { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .sf-study { gap: 88px; padding-bottom: 88px; }
+    .sf-stages { gap: 72px; }
+    .sf-principle { padding: 32px 28px; }
+    .sf-principle p { font-size: 26px; }
+    .sf-scanbtn { padding: 24px; }
+    .sf-cobalt { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sf-swatch { min-height: 108px; }
+    /* Wide reference boards keep a readable size and scroll sideways rather than shrink. */
+    .sf-board { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--hk-r-card); }
+    .sf-board img { width: 760px; max-width: none; }
+  }
+  @media (max-width: 600px) {
+    .sf-challenges, .sf-points { grid-template-columns: 1fr; }
+    .sf-card { padding: 24px; }
+    .sf-cobalt { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

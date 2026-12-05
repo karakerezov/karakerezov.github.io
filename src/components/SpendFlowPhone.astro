@@ -1,0 +1,27 @@
+---
+// One SpendFlow screen inside the same transparent iPhone frame the Grovia case study uses
+// (/grovia-motion-v2/iphone-frame.png, 777x1581). The screen is positioned to the frame's
+// measured cutout, so the exported 780x1688 screen is neither stretched nor redrawn.
+interface Props { screen: string; alt: string; }
+const { screen, alt } = Astro.props;
+---
+<div class="sf-phone">
+  <div class="sf-phone-screen">
+    <img src={`/spendflow/screens/${screen}.webp`} width="780" height="1688" alt={alt} loading="lazy" decoding="async" draggable="false" />
+  </div>
+  <img class="sf-phone-frame" src="/grovia-motion-v2/iphone-frame.png" width="777" height="1581" alt="" loading="lazy" decoding="async" draggable="false" />
+</div>
+
+<style>
+  .sf-phone {
+    position: relative; aspect-ratio: 777 / 1581; width: 100%; max-width: 280px; flex: none;
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .14)); isolation: isolate;
+  }
+  /* Same cutout measurements as the Grovia frame (left 41px, right 39px, top 36px, bottom 34px of 777x1581). */
+  .sf-phone-screen {
+    position: absolute; z-index: 0; left: 5.277%; right: 5.019%; top: 2.277%; bottom: 2.151%;
+    overflow: hidden; border-radius: 10.5% / 5.1%; background: #e8e7e2;
+  }
+  .sf-phone-screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sf-phone-frame { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+</style>

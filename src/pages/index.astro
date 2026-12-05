@@ -86,32 +86,34 @@ const archiveItems = [
         <div class="work-col">
 
           <article class="card" data-hk-reveal>
-            <div class="card-media card-media-sm">
+            <div class="card-media card-media-sm card-media-fill">
               <div class="card-media-zoom">
-                <a href="/work/display-daily/" aria-label="Display Daily case study" class="media-link">
-                  <img src="/assets/display-daily-hero-wide-v2.png" alt="Display Daily — responsive platform on laptop and phone" />
+                <a href="/work/spendflow-ai/" aria-label="SpendFlow AI case study" class="media-link">
+                  <img src="/hero/spendflow-hero-v2.webp" width="1672" height="941" alt="SpendFlow AI mobile app on three iPhones: product scan, splash screen and sign-in, on a blue Liquid Glass background" />
                 </a>
               </div>
             </div>
             <div class="card-body card-body-sm">
               <div class="card-title-row">
-                <h3>Display Daily</h3>
-                <span class="card-kicker">Digital Publishing Platform</span>
+                <h3>SpendFlow AI</h3>
+                <span class="card-kicker">Corporate FinTech &amp; AI Experience</span>
               </div>
-              <p class="card-desc">A web platform for digital newspaper and magazine subscriptions, shaped through research, information architecture, prototyping and usability testing.</p>
+              <p class="card-desc">An AI-powered spend management concept focused on smarter purchasing decisions, budget awareness, and simplified corporate workflows.</p>
               <div class="tag-row">
                 <span class="tag">UX/UI Design</span>
-                <span class="tag">Web Platform</span>
-                <span class="tag">Subscription Flow</span>
+                <span class="tag">FinTech</span>
+                <span class="tag">AI Experience</span>
+                <span class="tag">Design System</span>
               </div>
-              <div class="card-cta">
-                <a class="btn-pill-dark btn-pill-sm" href="#work">View Case Study<span aria-hidden="true">&rarr;</span></a>
+              <div class="limited-row card-cta">
+                <a class="btn-pill-dark btn-pill-sm" href="/work/spendflow-ai/">View Case Study<span aria-hidden="true">&rarr;</span></a>
+                <span class="limited-note">Case Study in Progress</span>
               </div>
             </div>
           </article>
 
           <article class="card card-protected" data-hk-reveal>
-            <div class="card-media card-media-sm well-dark">
+            <div class="card-media card-media-sm card-media-fill well-dark">
               <div class="well-blur"></div>
               <div class="well-veil">
                 <div class="protected-pill">
@@ -212,7 +214,7 @@ const archiveItems = [
 
   .work { padding: 64px 0 80px; }
   .work-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--hk-gap); align-items: stretch; }
-  .work-col { display: flex; flex-direction: column; gap: var(--hk-gap); }
+  .work-col { display: grid; grid-template-rows: 1fr 1fr; gap: var(--hk-gap); }
 
   .card {
     background: var(--hk-surface); border: 1px solid var(--hk-hairline); border-radius: var(--hk-r-card);
@@ -224,6 +226,8 @@ const archiveItems = [
 
   .card-media { border-radius: var(--hk-r-media); overflow: hidden; background: var(--hk-surface-alt); flex: 1; min-height: 460px; position: relative; }
   .card-media-sm { height: 220px; flex: none; min-height: 0; }
+  /* Right-column cards share the column height equally; their media absorbs the slack (images stay object-fit: cover). */
+  .card-media-fill { height: auto; flex: 1; min-height: 240px; }
   .card-media-zoom { position: absolute; inset: 0; transition: var(--hk-t-media); }
   .card:hover .card-media-zoom { transform: var(--hk-zoom); }
   .media-link { position: absolute; inset: 0; display: block; }
@@ -312,6 +316,8 @@ const archiveItems = [
 
   @media (max-width: 900px) {
     .work-grid { grid-template-columns: 1fr; }
+    .work-col { grid-template-rows: none; }
+    .card-media-fill { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
     .card-grovia .card-media { min-height: 320px; }
     .about-card { grid-template-columns: 1fr; }
     .about-copy { padding: 8px; }

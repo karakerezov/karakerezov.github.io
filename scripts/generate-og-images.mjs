@@ -15,6 +15,7 @@ const BG = '#F7F7F4';
 // [output name, original under public/, horizontal focal point 0–1]
 const jobs = [
   ['grovia-v1', '/hero/grovia-hero-new.png', 0.46],
+  ['spendflow-v2', '/hero/spendflow-hero-v2.webp', 0.5],
   ['display-daily-v1', '/assets/display-daily-hero.png', 0.5],
   ['elfy-tours-v1', '/media/drive/1ywcPTPjkUlWHL0sIWqMsaHNzboF-AgFo.png', 0.5],
   ['ahat-v1', '/media/drive/1vmk3z9OhJmGmyOoWWCk_bRNJms4wxRsv.png', 0.5],

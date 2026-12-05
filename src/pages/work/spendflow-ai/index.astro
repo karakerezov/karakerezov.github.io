@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SpendFlowCaseStudy from '../../../components/SpendFlowCaseStudy.astro';
+
+const prototype = 'https://www.figma.com/proto/2Ok4ZWpWnBmxFcI3rAennL/SpendFlow-AI?node-id=31-165&starting-point-node-id=31%3A165';
+const figma = 'https://www.figma.com/design/2Ok4ZWpWnBmxFcI3rAennL/SpendFlow-AI?node-id=34-317';
+---
+
+<BaseLayout
+  title="SpendFlow AI — Corporate FinTech UX/UI & AI Experience | Hristo Karakerezov"
+  description="Explore SpendFlow AI, a corporate FinTech UX/UI concept for AI-assisted purchasing, budget awareness, product scanning, and streamlined approval workflows."
+  active="work"
+  image="spendflow"
+  kind="project"
+  crumbs={[{ name: 'Recent Work', path: '/work/' }, { name: 'SpendFlow AI', path: '/work/spendflow-ai/' }]}
+>
+  <div class="hk-shell">
+
+    <!-- HERO IMAGE -->
+    <section class="hero-visual" data-hk-reveal>
+      <div class="media-cover">
+        <img src="/hero/spendflow-hero-v2.webp" width="1672" height="941" alt="SpendFlow AI mobile app on three iPhones: product scan, splash screen and sign-in, on a blue Liquid Glass background" loading="eager" fetchpriority="high" decoding="async" />
+      </div>
+    </section>
+
+    <!-- HERO INTRO -->
+    <section class="hero" data-hk-reveal>
+      <div class="hero-heading">
+        <span class="eyebrow">Corporate FinTech &amp; AI Experience &middot; Case Study in Progress</span>
+        <h1>SpendFlow AI</h1>
+      </div>
+      <div class="hero-intro-grid">
+        <div class="hero-intro-left">
+          <p class="lead">An independent product design concept.</p>
+          <p class="sub">An AI-powered spend management concept focused on smarter purchasing decisions, budget awareness, and simplified corporate workflows.</p>
+        </div>
+        <div class="hero-intro-right">
+          <div class="meta-grid">
+            <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">UX/UI &amp; AI Experience Designer</span></div>
+            <div class="meta-item"><span class="meta-label">Scope</span><span class="meta-value">Product concept, UX strategy, IA, UI design, design system, prototyping</span></div>
+            <div class="meta-item"><span class="meta-label">Platform</span><span class="meta-value">Mobile experience &middot; desktop exploration planned</span></div>
+            <div class="meta-item"><span class="meta-label">Tool</span><span class="meta-value">Figma</span></div>
+            <div class="meta-item"><span class="meta-label">Project</span><span class="meta-value">Independent product design concept</span></div>
+            <div class="meta-item"><span class="meta-label">Status</span><span class="meta-value">Case Study in Progress</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a href={prototype} class="btn-primary" target="_blank" rel="noopener noreferrer">Explore Interactive Prototype<span aria-hidden="true">&nearr;</span></a>
+        <a href={figma} class="btn-ghost" target="_blank" rel="noopener noreferrer">View Figma Design File<span aria-hidden="true">&nearr;</span></a>
+      </div>
+    </section>
+
+    <SpendFlowCaseStudy />
+
+    <!-- CLOSING CTA -->
+    <section class="final" data-hk-reveal>
+      <div class="final-head">
+        <h2>Better decisions before money moves.</h2>
+        <p class="sub final-sub">The case study is still in progress. The interactive prototype and the Figma file show the current state of the design.</p>
+        <div class="cta-row cta-row--center">
+          <a href={prototype} class="btn-primary" target="_blank" rel="noopener noreferrer">Explore Interactive Prototype<span aria-hidden="true">&nearr;</span></a>
+          <a href={figma} class="btn-ghost" target="_blank" rel="noopener noreferrer">View Figma Design File<span aria-hidden="true">&nearr;</span></a>
+          <a href="/work/" class="btn-outline">Back to Recent Work</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .hk-shell { padding-top: 120px; }
+
+  .eyebrow { font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hk-accent); }
+  .sub { font-size: var(--hk-body); line-height: 1.55; color: var(--hk-ink-2); text-wrap: pretty; }
+
+  /* Buttons — same as the Grovia case study */
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1; color: var(--hk-bg); background: var(--hk-accent); border: 1px solid var(--hk-accent); border-radius: var(--hk-r-pill); padding: 16px 28px; transition: background .25s ease, border-color .25s ease; }
+  .btn-primary:hover { background: #007C88; border-color: #007C88; color: var(--hk-bg); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1; color: var(--hk-ink); }
+  .btn-outline { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1; color: var(--hk-ink); background: transparent; border: 1px solid var(--hk-hairline-3); border-radius: var(--hk-r-pill); padding: 14px 24px; transition: background .25s ease; }
+  .btn-outline:hover { background: var(--hk-hover-tint); color: var(--hk-ink); }
+  .cta-row { margin-top: 36px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .cta-row--center { margin-top: 0; justify-content: center; gap: 24px; }
+  .cta-row--center .btn-outline { align-self: center; }
+
+  /* HERO */
+  .hero-visual { padding: 0 0 72px; }
+  .media-cover { border-radius: var(--hk-r-card); overflow: hidden; background: var(--hk-surface-alt); border: 1px solid var(--hk-hairline); }
+  .media-cover img { width: 100%; height: auto; display: block; }
+
+  .hero { padding: 0 0 112px; display: flex; flex-direction: column; }
+  .hero-heading h1 { font-family: var(--hk-font-display); font-weight: 400; font-size: clamp(56px, 6vw, 96px); line-height: 0.95; letter-spacing: -0.03em; margin: 24px 0 0; }
+  .hero-intro-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .hero-intro-left .lead { margin: 0; font-size: 22px; line-height: 1.45; color: var(--hk-ink); font-weight: 600; }
+  .hero-intro-left .sub { margin: 20px 0 0; }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-label { font-size: 13px; font-weight: 600; line-height: 1; color: var(--hk-ink-3-text); text-transform: uppercase; letter-spacing: 0.06em; }
+  .meta-value { font-size: 15px; font-weight: 600; color: var(--hk-ink); }
+
+  /* CLOSING */
+  .final { padding: 0 0 96px; }
+  .final-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px; }
+  .final-head h2 { font-family: var(--hk-font-display); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.02em; max-width: 1000px; margin: 0; text-wrap: balance; }
+  .final-sub { max-width: 680px; font-size: 18px; line-height: 1.6; margin: 0; }
+
+  @media (max-width: 1100px) {
+    .hero-intro-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 760px) {
+    .hk-shell { padding-top: 140px; }
+    .hero-visual { padding: 0 0 48px; }
+    .hero { padding: 0 0 64px; }
+  }
+  @media (max-width: 600px) {
+    .meta-grid { grid-template-columns: 1fr; }
+  }
+</style>

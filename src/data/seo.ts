@@ -23,6 +23,10 @@ export const OG_IMAGES = {
     path: '/og/grovia-v1.jpg',
     alt: 'Grovia grocery app shown on two smartphones against a green background with floating leaves and cherries',
   },
+  spendflow: {
+    path: '/og/spendflow-v2.jpg',
+    alt: 'SpendFlow AI mobile app screens: sign in, employee home with project budget, and a smarter product alternative',
+  },
   'display-daily': {
     path: '/og/display-daily-v1.jpg',
     alt: 'Display Daily digital press platform shown on a laptop, tablet and phone',
