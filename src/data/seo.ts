@@ -28,7 +28,7 @@ export const OG_IMAGES = {
     alt: 'SpendFlow AI mobile app screens: sign in, employee home with project budget, and a smarter product alternative',
   },
   'display-daily': {
-    path: '/og/display-daily-v1.jpg',
+    path: '/og/display-daily-v2.jpg',
     alt: 'Display Daily digital press platform shown on a laptop, tablet and phone',
   },
   'elfy-tours': {

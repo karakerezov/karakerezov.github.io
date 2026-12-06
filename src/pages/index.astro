@@ -112,30 +112,27 @@ const archiveItems = [
             </div>
           </article>
 
-          <article class="card card-protected" data-hk-reveal>
-            <div class="card-media card-media-sm card-media-fill well-dark">
-              <div class="well-blur"></div>
-              <div class="well-veil">
-                <div class="protected-pill">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-                  <span>Protected</span>
-                </div>
+          <article class="card" data-hk-reveal>
+            <div class="card-media card-media-sm card-media-fill">
+              <div class="card-media-zoom">
+                <a href="/work/display-daily/" aria-label="Display Daily case study" class="media-link">
+                  <img src="/assets/display-daily-hero.png" width="1672" height="941" alt="Display Daily on a laptop, tablet and phone in front of printed newspapers and magazines" />
+                </a>
               </div>
             </div>
             <div class="card-body card-body-sm">
               <div class="card-title-row">
-                <h3>Generic Soft</h3>
-                <span class="card-kicker">Touchscreen Interface System</span>
+                <h3>Display Daily</h3>
+                <span class="card-kicker">Digital Publishing Platform</span>
               </div>
-              <p class="card-desc">Interface design for a connected device system with individual touchscreens and centralized desktop control.</p>
+              <p class="card-desc">A web platform for digital newspaper and magazine subscriptions, shaped through research, information architecture, prototyping and usability testing.</p>
               <div class="tag-row">
-                <span class="tag">Interface Design</span>
-                <span class="tag">Touchscreen UI</span>
-                <span class="tag">NDA Project</span>
+                <span class="tag">UX/UI Design</span>
+                <span class="tag">Web Platform</span>
+                <span class="tag">Subscription Flow</span>
               </div>
-              <div class="limited-row">
-                <a class="limited-link" href="#work">Limited Access<span aria-hidden="true">&rarr;</span></a>
-                <span class="limited-note">Protected case study — available with password.</span>
+              <div class="card-cta">
+                <a class="btn-pill-dark btn-pill-sm" href="/work/display-daily/">View Case Study<span aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
@@ -226,8 +223,8 @@ const archiveItems = [
 
   .card-media { border-radius: var(--hk-r-media); overflow: hidden; background: var(--hk-surface-alt); flex: 1; min-height: 460px; position: relative; }
   .card-media-sm { height: 220px; flex: none; min-height: 0; }
-  /* Right-column cards share the column height equally; their media absorbs the slack (images stay object-fit: cover). */
-  .card-media-fill { height: auto; flex: 1; min-height: 240px; }
+  /* Right-column media keeps the 16:9 artwork proportions so devices are not cropped; the Grovia media absorbs the remaining height. */
+  .card-media-fill { height: auto; flex: 1 0 auto; min-height: 0; aspect-ratio: 16 / 9; }
   .card-media-zoom { position: absolute; inset: 0; transition: var(--hk-t-media); }
   .card:hover .card-media-zoom { transform: var(--hk-zoom); }
   .media-link { position: absolute; inset: 0; display: block; }
